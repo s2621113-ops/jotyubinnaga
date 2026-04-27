@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>⚠️ SYSTEM CRITICAL ERROR</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        #terminal {
+            width: 80%;
+            max-width: 800px;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: #00ff00;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .warning {
+            color: red;
+            font-weight: bold;
+            text-shadow: 0 0 10px red;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal"></div>
+    <span class="cursor">_</span>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        
+        // 여기에 출력될 대사들을 순서대로 적어
+        const lines = [
+            "[INFO] ACCESSING REMOTE SERVER...",
+            "[SUCCESS] CONNECTION ESTABLISHED AT PORT 8080",
+            "[INFO] BYPASSING FIREWALL...",
+            "[WARNING] ENCRYPTED DATA DETECTED",
+            "[INFO] STARTING BRUTE FORCE ATTACK...",
+            "......................................",
+            "[SUCCESS] PASSWORD CRACKED: 'admin1234'",
+            "[INFO] DOWNLOADING PRIVATE_FILES.ZIP...",
+            "[DANGER] TARGET TRACKING INITIALIZED...",
+            `[TARGET IP] : 127.0.0.1 (Detecting...)`, // 나중에 진짜 IP로 바꾸는 기능 넣을 수 있음
+            "[WARNING] SYSTEM OVERHEAT DETECTED",
+            "--------------------------------------",
+            "YOU ARE BEING WATCHED."
+        ];
+
+        let lineIndex = 0;
+        let charIndex = 0;
+
+        function typeLine() {
+            if (lineIndex < lines.length) {
+                if (charIndex < lines[lineIndex].length) {
+                    // 글자 하나씩 출력
+                    terminal.innerHTML += lines[lineIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeLine, 50); // 타이핑 속도
+                } else {
+                    // 한 줄 끝나면 줄바꿈
+                    terminal.innerHTML += "<br>";
+                    lineIndex++;
+                    charIndex = 0;
+                    setTimeout(typeLine, 500); // 다음 줄 대기 시간
+                }
+            }
+        }
+
+        // 탭 타이틀 실시간 변경 효과
+        let titleStep = 0;
+        setInterval(() => {
+            const titles = ["⚠️ HACKING...", "📡 DOWNLOADING...", "❌ ERROR: 404", "🔒 ENCRYPTING..."];
+            document.title = titles[titleStep % titles.length];
+            titleStep++;
+        }, 1000);
+
+        // 타이핑 시작
+        typeLine();
+    </script>
+</body>
+</html>
